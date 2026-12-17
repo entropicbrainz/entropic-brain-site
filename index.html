@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- keep the site out of search engines; delete this line to allow indexing -->
+<title>Entropic Brain Explorer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>Entropic Brain Explorer</h1>
+      <p class="muted">fMRI entropy measures across states of consciousness</p>
+    </div>
+  </div>
+  <div id="demoBanner" class="demo-banner" hidden>Demo data · synthetic values, not results</div>
+</header>
+
+<section class="controls">
+  <div class="ctl-row"><span class="ctl-label">Family</span><div id="familyBtns" class="seg wrap"></div></div>
+  <div class="ctl-row"><span class="ctl-label">Dataset</span><div id="datasetBtns" class="seg wrap"></div></div>
+  <div class="ctl-row"><span class="ctl-label">Measure</span><div id="viewBtns" class="seg wrap"></div></div>
+  <div class="ctl-row"><span class="ctl-label">Condition</span><div id="condBtns" class="seg wrap"></div></div>
+</section>
+
+<main class="layout">
+  <div class="leftcol">
+    <section class="stage" id="stage">
+      <div class="stage-toolbar">
+        <div class="seg small" id="surfBtns">
+          <button data-surf="pial" class="on">Pial</button>
+          <button data-surf="inflated">Inflated</button>
+        </div>
+        <button id="glassBtn" class="toggle small" title="See-through cortex, to show subcortical regions">Glass + subcortex</button>
+        <div class="seg small wrap" id="camBtns">
+          <button data-cam="left">Left</button><button data-cam="right">Right</button>
+          <button data-cam="lmed">L medial</button><button data-cam="rmed">R medial</button>
+          <button data-cam="top">Top</button><button data-cam="bottom">Bottom</button>
+          <button data-cam="front">Front</button><button data-cam="back">Back</button>
+        </div>
+      </div>
+      <div id="viewer" class="viewer">
+        <canvas id="brainCanvas"></canvas>
+        <div id="tooltip" class="tooltip" hidden></div>
+        <div id="viewerNote" class="viewer-note" hidden></div>
+        <div id="loading" class="loading">Loading…</div>
+      </div>
+      <div class="stage-footer">
+        <div id="colorbar" class="colorbar"></div>
+        <div id="player" class="player" hidden>
+          <button id="playBtn" class="play" aria-label="Play">▶</button>
+          <input id="frameSlider" type="range" min="0" max="0" value="0" aria-label="Time">
+          <span id="frameLabel" class="mono">t = 0 s</span>
+          <select id="speedSel" aria-label="Speed"><option value="4">4 fps</option><option value="8" selected>8 fps</option><option value="16">16 fps</option></select>
+          <select id="subjectSel" aria-label="Subject"></select>
+        </div>
+      </div>
+    </section>
+
+    <section id="plots" class="card plots" hidden>
+      <div class="plots-head">
+        <h3 id="unitPickLabel">Network</h3>
+        <div id="unitChips" class="seg wrap small"></div>
+        <select id="unitSelect" aria-label="Region" hidden></select>
+      </div>
+      <div class="unit-line"><span id="unitTitle" class="region-name"></span> <span id="unitHint" class="muted small-note"></span></div>
+      <div class="panels">
+        <figure class="panel"><figcaption>A · Conditions</figcaption><div class="fig" id="figGroup"></div></figure>
+        <figure class="panel"><figcaption>B · Sex differences</figcaption><div class="fig" id="figSex"></div></figure>
+        <figure class="panel"><figcaption>C · Age</figcaption><div class="fig" id="figAge"></div></figure>
+      </div>
+      <div class="legend-row" id="figLegend"></div>
+      <div class="tbl-head"><h3 id="tblTitle">Statistics</h3><button id="tblMore" class="toggle small" hidden>Show all</button></div>
+      <div class="scroll"><table class="stats" id="statsTable"></table></div>
+      <p class="muted small-note" id="statsNote"></p>
+    </section>
+  </div>
+
+  <aside class="side">
+    <div class="card" id="infoCard"></div>
+    <div class="card" id="unitCard"><h3 id="unitCardTitle">Selection</h3><div id="unitBody" class="muted">Click the brain.</div><canvas id="tsCanvas" class="ts-canvas" hidden></canvas></div>
+    <div class="card" id="netCard"><h3 id="netTitle">By network</h3><div id="netBars"></div></div>
+    <div class="card" id="topCard"><h3 id="topTitle">Top regions</h3><ol id="topList" class="top-list"></ol></div>
+  </aside>
+</main>
+
+<footer class="foot muted">
+  Surfaces: fsaverage5 (nilearn). Atlases: see each dataset's info. Built with three.js.
+  Results come from the contributors' files; group-only datasets publish no individual values.
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+{
+ "families": [
+  {
+   "id": "alzheimer",
+   "label": "Alzheimer's"
+  },
+  {
+   "id": "lsd",
+   "label": "LSD"
+  },
+  {
+   "id": "propofol",
+   "label": "Propofol anaesthesia"
+  }
+ ],
+ "measures": [
+  {
+   "id": "shannon",
+   "label": "Shannon entropy",
+   "short": "Shannon",
+   "units": "",
+   "description": "Shannon entropy of each region's BOLD time series.",
+   "level": "region"
+  },
+  {
+   "id": "omega",
+   "label": "\u03a9 (Scheel & Mamlouk, 2018)",
+   "short": "\u03a9",
+   "units": "",
+   "description": "\u03a9 entropy, one value per network and scan.",
+   "level": "network"
+  },
+  {
+   "id": "se_dsw",
+   "label": "Sample entropy of dynamic small-worldness",
+   "short": "SE dSW",
+   "units": null,
+   "description": "Sample entropy applied to the time series of dynamic small-worldness. One value per scan.",
+   "level": "whole-brain"
+  }
+ ],
+ "datasets": [
+  {
+   "id": "adni",
+   "title": "ADNI \u2013 Alzheimer's disease vs healthy controls",
+   "family": "alzheimer",
+   "description": "Resting-state fMRI from the Alzheimer's Disease Neuroimaging Initiative, processed with XCP-D and the 4S456 atlas (Schaefer 400 + 46 subcortical + 10 cerebellar regions). 45 healthy controls, 33 patients.\n",
+   "reference": "ADNI (adni.loni.usc.edu)",
+   "contact_public": "",
+   "atlas": [
+    "schaefer400_7net",
+    "4s456_noncortex"
+   ],
+   "atlas_regions": [
+    {
+     "id": "schaefer400_7net",
+     "start": 0,
+     "n": 400
+    },
+    {
+     "id": "4s456_noncortex",
+     "start": 400,
+     "n": 56
+    }
+   ],
+   "conditions": [
+    "HC",
+    "AD"
+   ],
+   "condition_labels": {
+    "HC": "Healthy controls",
+    "AD": "Alzheimer's disease"
+   },
+   "baseline": "HC",
+   "design": "between",
+   "sharing": "group-only",
+   "tr": null,
+   "demo": false,
+   "available": [
+    "shannon",
+    "omega"
+   ]
+  },
+  {
+   "id": "demo-alzheimer",
+   "title": "DEMO \u2013 Alzheimer's vs controls",
+   "family": "alzheimer",
+   "description": "Synthetic numbers to show the site's features. Not results.",
+   "reference": "",
+   "contact_public": "",
+   "atlas": [
+    "schaefer200_7net",
+    "tian_s1",
+    "cerebellum_lobules"
+   ],
+   "atlas_regions": [
+    {
+     "id": "schaefer200_7net",
+     "start": 0,
+     "n": 200
+    },
+    {
+     "id": "tian_s1",
+     "start": 200,
+     "n": 16
+    },
+    {
+     "id": "cerebellum_lobules",
+     "start": 216,
+     "n": 34
+    }
+   ],
+   "conditions": [
+    "controls",
+    "AD"
+   ],
+   "condition_labels": {},
+   "baseline": "controls",
+   "design": "between",
+   "sharing": "subject-level",
+   "tr": 2.0,
+   "demo": true,
+   "available": [
+    "raw",
+    "shannon",
+    "se_dsw",
+    "omega"
+   ]
+  },
+  {
+   "id": "demo-lsd",
+   "title": "DEMO \u2013 LSD vs placebo",
+   "family": "lsd",
+   "description": "Synthetic numbers to show the site's features. Not results.",
+   "reference": "",
+   "contact_public": "",
+   "atlas": [
+    "schaefer200_7net",
+    "tian_s1",
+    "cerebellum_lobules"
+   ],
+   "atlas_regions": [
+    {
+     "id": "schaefer200_7net",
+     "start": 0,
+     "n": 200
+    },
+    {
+     "id": "tian_s1",
+     "start": 200,
+     "n": 16
+    },
+    {
+     "id": "cerebellum_lobules",
+     "start": 216,
+     "n": 34
+    }
+   ],
+   "conditions": [
+    "placebo",
+    "LSD"
+   ],
+   "condition_labels": {},
+   "baseline": "placebo",
+   "design": "within",
+   "sharing": "subject-level",
+   "tr": 2.0,
+   "demo": true,
+   "available": [
+    "raw",
+    "shannon",
+    "se_dsw",
+    "omega"
+   ]
+  },
+  {
+   "id": "demo-propofol",
+   "title": "DEMO \u2013 Propofol sedation",
+   "family": "propofol",
+   "description": "Synthetic numbers to show the site's features. Not results.",
+   "reference": "",
+   "contact_public": "",
+   "atlas": [
+    "schaefer200_7net",
+    "tian_s1",
+    "cerebellum_lobules"
+   ],
+   "atlas_regions": [
+    {
+     "id": "schaefer200_7net",
+     "start": 0,
+     "n": 200
+    },
+    {
+     "id": "tian_s1",
+     "start": 200,
+     "n": 16
+    },
+    {
+     "id": "cerebellum_lobules",
+     "start": 216,
+     "n": 34
+    }
+   ],
+   "conditions": [
+    "awake",
+    "sedated",
+    "recovery"
+   ],
+   "condition_labels": {},
+   "baseline": "awake",
+   "design": "within",
+   "sharing": "subject-level",
+   "tr": 2.0,
+   "demo": true,
+   "available": [
+    "raw",
+    "shannon",
+    "se_dsw",
+    "omega"
+   ]
+  }
+ ],
+ "atlases": {
+  "schaefer400_7net": {
+   "id": "schaefer400_7net",
+   "label": "Schaefer 2018, 400 parcels, 7 networks",
+   "citation": "Schaefer et al. 2018, Cereb Cortex, doi:10.1093/cercor/bhx179",
+   "n_regions": 400,
+   "surface": true,
+   "structures": [
+    "cortex"
+   ]
+  },
+  "4s456_noncortex": {
+   "id": "4s456_noncortex",
+   "label": "4S456, subcortex (CIT168, HCP thalamus, HCP hippocampus/amygdala) + cerebellum (King 2019)",
+   "citation": "XCP-D 4S atlas (Schaefer 2018 v0143 + CIT168, HCP thalamus, HCP subcortical, King 2019 cerebellum); github.com/PennLINC/AtlasPack",
+   "n_regions": 56,
+   "surface": false,
+   "structures": [
+    "cerebellum",
+    "subcortex"
+   ]
+  },
+  "schaefer200_7net": {
+   "id": "schaefer200_7net",
+   "label": "Schaefer 2018, 200 parcels, 7 networks",
+   "citation": "Schaefer et al. 2018, Cereb Cortex, doi:10.1093/cercor/bhx179",
+   "n_regions": 200,
+   "surface": true,
+   "structures": [
+    "cortex"
+   ]
+  },
+  "tian_s1": {
+   "id": "tian_s1",
+   "label": "Tian 2020 (Melbourne Subcortex Atlas), scale S1",
+   "citation": "Tian et al. 2020, Nat Neurosci, doi:10.1038/s41593-020-00711-6",
+   "n_regions": 16,
+   "surface": false,
+   "structures": [
+    "subcortex"
+   ]
+  },
+  "cerebellum_lobules": {
+   "id": "cerebellum_lobules",
+   "label": "Cerebellar lobules (SUIT, Diedrichsen 2009)",
+   "citation": "Diedrichsen et al. 2009, NeuroImage, doi:10.1016/j.neuroimage.2009.01.045",
+   "n_regions": 34,
+   "surface": false,
+   "structures": [
+    "cerebellum"
+   ]
+  }
+ }
+}
