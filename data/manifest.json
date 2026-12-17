@@ -117,11 +117,10 @@
    "condition_labels": {},
    "baseline": "controls",
    "design": "between",
-   "sharing": "subject-level",
+   "sharing": "group-only",
    "tr": 2.0,
    "demo": true,
    "available": [
-    "raw",
     "shannon",
     "se_dsw",
     "omega"
